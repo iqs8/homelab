@@ -21,7 +21,7 @@ spec:
             runAsNonRoot: true
           containers:
             - name: mayqueen-nyan-nyan
-              image: ghcr.io/iqs8/mayqueen-nyan-nyan:v1.0.0   # pinned; upgrades only when you change this
+              image: ghcr.io/iqs8/mayqueen-nyan-nyan:v1.0.3   # pinned; upgrades only when you change this
               envFrom:
                 - secretRef:
                     name: mayqueen-nyan-nyan-secrets   # DISCORD_WEBHOOK_URL, ANTHROPIC_API_KEY; created by hand, never in Git
