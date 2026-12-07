@@ -35,6 +35,7 @@ flowchart LR
 |-----|--------------|
 | Argo CD | GitOps controller (self-managed via Helm) |
 | Prometheus + Grafana | Cluster monitoring (kube-prometheus-stack, tuned for k3s) |
+| [mayqueen-nyan-nyan](https://github.com/iqs8/mayqueen-nyan-nyan) | Custom app: daily anime news digest posted to Discord. Image built by GitHub Actions on each version tag, published to GHCR, run as a CronJob |
 | Jellyfin | Media server |
 | Sonarr, Radarr, Prowlarr, Seerr | Media library automation |
 | qBittorrent | Downloads, with all traffic routed through a Gluetun VPN sidecar |
