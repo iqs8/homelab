@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mayqueen-nyan-nyan
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/iqs8/homelab
+    targetRevision: HEAD
+    path: mayqueen-nyan-nyan
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mayqueen-nyan-nyan
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

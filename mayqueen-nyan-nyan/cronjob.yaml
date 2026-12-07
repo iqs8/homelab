@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mayqueen-nyan-nyan
+  namespace: mayqueen-nyan-nyan
+spec:
+  schedule: "0 7 * * *"             # 7:00 every day...
+  timeZone: America/Toronto         # ...Toronto time, DST included
+  concurrencyPolicy: Forbid         # never two runs at once
+  startingDeadlineSeconds: 3600     # if the cluster was down at 7:00, still run up to 8:00
+  successfulJobsHistoryLimit: 3     # keep the last 3 runs around for kubectl logs
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2               # retry a failed run twice
+      activeDeadlineSeconds: 900    # kill a run stuck for 15 minutes
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+          containers:
+            - name: mayqueen-nyan-nyan
+              image: ghcr.io/iqs8/mayqueen-nyan-nyan:v1.0.0   # pinned; upgrades only when you change this
+              envFrom:
+                - secretRef:
+                    name: mayqueen-nyan-nyan-secrets   # DISCORD_WEBHOOK_URL, ANTHROPIC_API_KEY; created by hand, never in Git
+              volumeMounts:
+                - name: persona
+                  mountPath: /etc/mayqueen-nyan-nyan   # the app reads persona.txt here
+                  readOnly: true
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  memory: 512Mi     # stops a runaway from eating the node
+          volumes:
+            - name: persona
+              secret:
+                secretName: mayqueen-nyan-nyan-persona   # custom voice; created by hand, never in Git
+                optional: true      # no Secret = no file = the app's default voice
